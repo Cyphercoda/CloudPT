@@ -1,4 +1,63 @@
-# Cloud
+# CloudPT — Cloud Penetration Testing Field Notes
+
+![Scope](https://img.shields.io/badge/scope-AWS%20%7C%20Azure%20%7C%20GCP-FF9900?logo=amazonaws&logoColor=white)
+![Type](https://img.shields.io/badge/type-methodology%20%26%20cheat%20sheet-blue)
+![Use](https://img.shields.io/badge/use-authorized%20engagements%20only-red)
+
+Condensed, copy-paste-ready notes for assessing cloud estates: provider rules
+of engagement, recon, bucket/blob discovery, credential handling, IAM
+escalation, serverless and metadata-service attacks, persistence, and
+defensive/cleanup tooling.
+
+## Methodology
+
+```mermaid
+flowchart LR
+    R[Rules of engagement<br/>AWS · Azure · GCP policies] --> E[Recon<br/>whois · netblocks · DNS<br/>cloud_enum · ScoutSuite]
+    E --> S[Storage discovery<br/>S3 · Blob · GCS buckets]
+    E --> I[Identity<br/>keys · tokens · roles]
+    S --> X[Exploitation<br/>metadata 169.254.169.254<br/>Lambda · EC2 · SSM]
+    I --> P[Privilege escalation<br/>IAM misconfig · Pacu · aws_escalate]
+    X & P --> L[Lateral / persistence]
+    L --> C[Cleanup & reporting<br/>aws-nuke · cloud-nuke]
+```
+
+## Contents
+
+- [General](#general)
+- [Recon](#recon)
+- [AWS](#aws)
+  - [EC2 example attacks](#ec2-example-attacks)
+  - [AWS Lambda](#aws-lambda)
+  - [AWS Inspector](#aws-inspector)
+  - [S3 examples attacks](#s3-examples-attacks)
+  - [EBS attack example](#ebs-attack-example)
+  - [AWS RDS \(DB\) attacks](#aws-rds-db-attacks)
+  - [AWS Systems Manager](#aws-systems-manager)
+  - [Aws Services Summary](#aws-services-summary)
+- [Azure](#azure)
+  - [Azure attacks examples](#azure-attacks-examples)
+  - [Azure Block Blobs\(S3 equivalent\) attacks](#azure-block-blobss3-equivalent-attacks)
+  - [Other Azure Services](#other-azure-services)
+  - [Azure Services Summary](#azure-services-summary)
+- [GCP](#gcp)
+  - [gcp.sh](#gcpsh)
+- [Cloud OSINT](#cloud-osint)
+- [Docker/Kubernetes](#dockerkubernetes)
+  - [Docker basics](#docker-basics)
+  - [Docker security basics](#docker-security-basics)
+  - [Attack insecure volume mounts](#attack-insecure-volume-mounts)
+  - [Attack docker misconfiguration](#attack-docker-misconfiguration)
+  - [Audit Docker Runtime and Registries](#audit-docker-runtime-and-registries)
+  - [Attack container capabilities](#attack-container-capabilities)
+  - [Kubernetes basics](#kubernetes-basics)
+  - [Attak Private Registry miconfiguration](#attak-private-registry-miconfiguration)
+  - [Attack Cluster Metadata with SSRF](#attack-cluster-metadata-with-ssrf)
+  - [Attack escaping pod volume mounts to access node and host](#attack-escaping-pod-volume-mounts-to-access-node-and-host)
+- [CDN - Domain Fronting](#cdn---domain-fronting)
+
+---
+
 
 ## General
 
@@ -33,8 +92,6 @@ https://support.google.com/cloud/answer/6262505?hl=en
 # Quicks
 .cspkg file its a gold mine, its a zip file with all the compiled code and config files.
 ```
-
-![](../../.gitbook/assets/image%20%281%29.png)
 
 ## Recon
 
@@ -488,8 +545,6 @@ nc rds-endpoint 3306 -zvv
 ```
 
 ### **AWS Systems Manager**
-
-![](../../.gitbook/assets/imagen.png)
 
 ```text
 # AWS SSM
